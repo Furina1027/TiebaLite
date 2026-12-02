@@ -35,7 +35,6 @@ import com.huanchengfly.tieba.post.api.models.MessageListBean
 import com.huanchengfly.tieba.post.api.models.MsgBean
 import com.huanchengfly.tieba.post.api.models.NewCollectDataBean
 import com.huanchengfly.tieba.post.api.models.PermissionListBean
-import com.huanchengfly.tieba.post.api.models.PersonalizedBean
 import com.huanchengfly.tieba.post.api.models.PicPageBean
 import com.huanchengfly.tieba.post.api.models.Profile
 import com.huanchengfly.tieba.post.api.models.ProfileBean
@@ -95,18 +94,12 @@ import com.huanchengfly.tieba.post.api.models.protos.getMemberInfo.GetMemberInfo
 import com.huanchengfly.tieba.post.api.models.protos.getUserInfo.GetUserInfoRequest
 import com.huanchengfly.tieba.post.api.models.protos.getUserInfo.GetUserInfoRequestData
 import com.huanchengfly.tieba.post.api.models.protos.getUserInfo.GetUserInfoResponse
-import com.huanchengfly.tieba.post.api.models.protos.hotThreadList.HotThreadListRequest
-import com.huanchengfly.tieba.post.api.models.protos.hotThreadList.HotThreadListRequestData
-import com.huanchengfly.tieba.post.api.models.protos.hotThreadList.HotThreadListResponse
 import com.huanchengfly.tieba.post.api.models.protos.pbFloor.PbFloorRequest
 import com.huanchengfly.tieba.post.api.models.protos.pbFloor.PbFloorRequestData
 import com.huanchengfly.tieba.post.api.models.protos.pbFloor.PbFloorResponse
 import com.huanchengfly.tieba.post.api.models.protos.pbPage.PbPageRequest
 import com.huanchengfly.tieba.post.api.models.protos.pbPage.PbPageRequestData
 import com.huanchengfly.tieba.post.api.models.protos.pbPage.PbPageResponse
-import com.huanchengfly.tieba.post.api.models.protos.personalized.PersonalizedRequest
-import com.huanchengfly.tieba.post.api.models.protos.personalized.PersonalizedRequestData
-import com.huanchengfly.tieba.post.api.models.protos.personalized.PersonalizedResponse
 import com.huanchengfly.tieba.post.api.models.protos.profile.ProfileRequest
 import com.huanchengfly.tieba.post.api.models.protos.profile.ProfileRequestData
 import com.huanchengfly.tieba.post.api.models.protos.profile.ProfileResponse
@@ -154,49 +147,6 @@ import java.io.IOException
 import java.net.URLEncoder
 
 object MixedTiebaApiImpl : ITiebaApi {
-
-    override fun personalized(loadType: Int, page: Int): Call<PersonalizedBean> =
-        RetrofitTiebaApi.MINI_TIEBA_API.personalized(loadType, page)
-
-    override fun personalizedAsync(
-        loadType: Int,
-        page: Int
-    ): Deferred<ApiResult<PersonalizedBean>> =
-        RetrofitTiebaApi.MINI_TIEBA_API.personalizedAsync(loadType, page)
-
-    override fun personalizedFlow(loadType: Int, page: Int): Flow<PersonalizedBean> {
-        return RetrofitTiebaApi.OFFICIAL_TIEBA_API.personalizedFlow(loadType, page)
-    }
-
-    override fun personalizedProtoFlow(loadType: Int, page: Int): Flow<PersonalizedResponse> {
-        return RetrofitTiebaApi.OFFICIAL_PROTOBUF_TIEBA_V12_API.personalizedFlow(
-            buildProtobufRequestBody(
-                data = PersonalizedRequest(
-                    PersonalizedRequestData(
-                        app_pos = buildAppPosInfo(),
-                        common = buildCommonRequest(clientVersion = ClientVersion.TIEBA_V12),
-                        load_type = loadType,
-                        pn = page,
-                        need_tags = 0,
-                        page_thread_count = 11,
-                        pre_ad_thread_count = 0,
-                        sug_count = 0,
-                        tag_code = 0,
-                        q_type = 1,
-                        need_forumlist = 0,
-                        new_net_type = 1,
-                        new_install = 0,
-                        request_times = 0,
-                        invoke_source = "",
-                        scr_dip = App.ScreenInfo.DENSITY.toDouble(),
-                        scr_h = getScreenHeight(),
-                        scr_w = getScreenWidth()
-                    )
-                ),
-                clientVersion = ClientVersion.TIEBA_V12
-            )
-        )
-    }
 
     override fun myProfileAsync(): Deferred<ApiResult<com.huanchengfly.tieba.post.api.models.web.Profile>> =
         RetrofitTiebaApi.WEB_TIEBA_API.myProfileAsync("json", "", "")
@@ -1056,20 +1006,6 @@ object MixedTiebaApiImpl : ITiebaApi {
                         lastRequestUnix = lastRequestUnix,
                         followType = 1,
                         loadType = loadType
-                    )
-                )
-            )
-        )
-    }
-
-    override fun hotThreadListFlow(tabCode: String): Flow<HotThreadListResponse> {
-        return RetrofitTiebaApi.OFFICIAL_PROTOBUF_TIEBA_API.hotThreadListFlow(
-            buildProtobufRequestBody(
-                HotThreadListRequest(
-                    HotThreadListRequestData(
-                        common = buildCommonRequest(),
-                        tabCode = tabCode,
-                        tabId = "1"
                     )
                 )
             )

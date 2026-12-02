@@ -14,10 +14,8 @@ import com.huanchengfly.tieba.post.api.models.protos.getHistoryForum.GetHistoryF
 import com.huanchengfly.tieba.post.api.models.protos.getLevelInfo.GetLevelInfoResponse
 import com.huanchengfly.tieba.post.api.models.protos.getMemberInfo.GetMemberInfoResponse
 import com.huanchengfly.tieba.post.api.models.protos.getUserInfo.GetUserInfoResponse
-import com.huanchengfly.tieba.post.api.models.protos.hotThreadList.HotThreadListResponse
 import com.huanchengfly.tieba.post.api.models.protos.pbFloor.PbFloorResponse
 import com.huanchengfly.tieba.post.api.models.protos.pbPage.PbPageResponse
-import com.huanchengfly.tieba.post.api.models.protos.personalized.PersonalizedResponse
 import com.huanchengfly.tieba.post.api.models.protos.profile.ProfileResponse
 import com.huanchengfly.tieba.post.api.models.protos.searchSug.SearchSugResponse
 import com.huanchengfly.tieba.post.api.models.protos.threadList.ThreadListResponse
@@ -31,20 +29,10 @@ import retrofit2.http.Header
 import retrofit2.http.POST
 
 interface OfficialProtobufTiebaApi {
-    @POST("/c/f/excellent/personalized?cmd=309264")
-    fun personalizedFlow(
-        @Body body: MyMultipartBody,
-    ): Flow<PersonalizedResponse>
-
     @POST("/c/f/concern/userlike?cmd=309474")
     fun userLikeFlow(
         @Body body: MyMultipartBody,
     ): Flow<UserLikeResponse>
-
-    @POST("/c/f/forum/hotThreadList?cmd=309661")
-    fun hotThreadListFlow(
-        @Body body: MyMultipartBody,
-    ): Flow<HotThreadListResponse>
 
     @POST("/c/f/recommend/topicList?cmd=309289")
     fun topicListFlow(

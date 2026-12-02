@@ -400,7 +400,6 @@ object ThreadPageFrom {
 
     // 收藏
     const val FROM_STORE = "store_thread"
-    const val FROM_PERSONALIZED = "personalized"
     const val FROM_HISTORY = "history"
 }
 

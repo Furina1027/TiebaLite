@@ -18,10 +18,8 @@ import com.huanchengfly.tieba.post.api.models.protos.getHistoryForum.GetHistoryF
 import com.huanchengfly.tieba.post.api.models.protos.getLevelInfo.GetLevelInfoResponse
 import com.huanchengfly.tieba.post.api.models.protos.getMemberInfo.GetMemberInfoResponse
 import com.huanchengfly.tieba.post.api.models.protos.getUserInfo.GetUserInfoResponse
-import com.huanchengfly.tieba.post.api.models.protos.hotThreadList.HotThreadListResponse
 import com.huanchengfly.tieba.post.api.models.protos.pbFloor.PbFloorResponse
 import com.huanchengfly.tieba.post.api.models.protos.pbPage.PbPageResponse
-import com.huanchengfly.tieba.post.api.models.protos.personalized.PersonalizedResponse
 import com.huanchengfly.tieba.post.api.models.protos.profile.ProfileResponse
 import com.huanchengfly.tieba.post.api.models.protos.searchSug.SearchSugResponse
 import com.huanchengfly.tieba.post.api.models.protos.threadList.ThreadListResponse
@@ -41,49 +39,6 @@ import retrofit2.Call
 import java.io.File
 
 interface ITiebaApi {
-    /**
-     * 个性推荐（每页 15 贴）
-     *
-     * @param loadType 加载类型（1 - 下拉刷新 2 - 加载更多）
-     * @param page 分页页码
-     */
-    fun personalized(
-        loadType: Int,
-        page: Int = 1
-    ): Call<PersonalizedBean>
-
-    /**
-     * 个性推荐（每页 15 贴）
-     *
-     * @param loadType 加载类型（1 - 下拉刷新 2 - 加载更多）
-     * @param page 分页页码
-     */
-    fun personalizedAsync(
-        loadType: Int,
-        page: Int = 1
-    ): Deferred<ApiResult<PersonalizedBean>>
-
-    /**
-     * 个性推荐（每页 15 贴）
-     *
-     * @param loadType 加载类型（1 - 下拉刷新 2 - 加载更多）
-     * @param page 分页页码
-     */
-    fun personalizedFlow(
-        loadType: Int,
-        page: Int = 1
-    ): Flow<PersonalizedBean>
-
-    /**
-     * 个性推荐（每页 15 贴）
-     *
-     * @param loadType 加载类型（1 - 下拉刷新 2 - 加载更多）
-     * @param page 分页页码
-     */
-    fun personalizedProtoFlow(
-        loadType: Int,
-        page: Int = 1
-    ): Flow<PersonalizedResponse>
 
     /**
      * 给贴子/回复点赞
@@ -1346,15 +1301,6 @@ interface ITiebaApi {
         lastRequestUnix: Long,
         loadType: Int
     ): Flow<UserLikeResponse>
-
-    /**
-     * 首页热榜
-     *
-     * @param tabCode Tab
-     */
-    fun hotThreadListFlow(
-        tabCode: String
-    ): Flow<HotThreadListResponse>
 
     /**
      * 话题榜

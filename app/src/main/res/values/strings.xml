@@ -391,7 +391,6 @@
     <string name="desc_share">分享</string>
     <string name="desc_like">赞</string>
     <string name="title_concern">关注</string>
-    <string name="title_personalized">推荐</string>
     <string name="block_type_keywords">关键词</string>
     <string name="block_type_user">用户</string>
     <string name="tip_add_block">可用空格分隔多个关键词，含有全部关键词的内容将会被屏蔽</string>
@@ -399,7 +398,6 @@
     <string name="hot_topic_rank">话题榜</string>
     <string name="topic_tag_hot">热</string>
     <string name="topic_tag_new">新</string>
-    <string name="title_hot">热榜</string>
     <string name="tip_more_topic">更多话题</string>
     <string name="hot_thread_rank_rule">(按内容热度排序，每小时更新一次)</string>
     <string name="tab_all_hot_thread">总榜</string>
